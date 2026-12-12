@@ -4,7 +4,7 @@ use std::fs;
 use std::path::PathBuf;
 
 use rusqlite::params;
-use serde_json::json;
+use serde_json::Value;
 use sha2::{Digest, Sha256};
 use tauri::State;
 

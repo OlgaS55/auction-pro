@@ -28,7 +28,7 @@ pub fn err<E: std::fmt::Display>(e: E) -> String {
 pub fn run() {
     logger::init(LevelFilter::Info).expect("не удалось инициализировать журнал");
     let paths = paths::Paths::init().expect("не удалось подготовить каталоги данных");
-    let conn = db::open_and_migrate(&paths.db).expect("не удалось открыть базу данных");
+    let conn = db::open_and_migrate(&paths.db_path).expect("не удалось открыть базу данных");
 
     // Ежедневная резервная копия (фон, не блокирует запуск).
     let b_paths = paths.clone();

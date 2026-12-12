@@ -20,10 +20,14 @@ fn tar_name(kind: &str, ts: &str) -> String {
 pub fn snapshot_db(db_path: &Path, dest: &Path) -> Result<(), String> {
     let src = Connection::open(db_path).map_err(|e| e.to_string())?;
     let mut dst = Connection::open(dest).map_err(|e| e.to_string())?;
-    let backup = rusqlite::backup::Backup::new(&src, &mut dst).map_err(|e| e.to_string())?;
-    backup
-        .run_to_completion(64, std::time::Duration::from_millis(10), None)
-        .map_err(|e| e.to_string())?;
+    {
+        let backup = rusqlite::backup::Backup::new(&src, &mut dst).map_err(|e| e.to_string())?;
+        // FIX: вместо заглушки /* ... */ — реальные аргументы run_to_completion:
+        //   pages_per_step = 5, пауза 250 мс, без progress-callback.
+        backup
+            .run_to_completion(5, Some(std::time::Duration::from_millis(250)), None)
+            .map_err(|e| e.to_string())?;
+    } // ← backup уничтожается здесь, заимствование снимается
     dst.close().map_err(|(_, e)| e.to_string())?;
     src.close().map_err(|(_, e)| e.to_string())?;
     Ok(())
@@ -124,6 +128,7 @@ pub fn list_backups(paths: &Paths) -> Result<serde_json::Value, String> {
                     let name = path.file_name().unwrap().to_string_lossy().to_string();
                     let created = e
                         .metadata()
+                        .ok()
                         .and_then(|m| m.created().ok())
                         .map(|t| {
                             chrono::DateTime::<chrono::Local>::from(t)
@@ -216,6 +221,8 @@ pub fn restore_backup(paths: &Paths, archive: &Path) -> Result<(serde_json::Valu
             .map_err(|e| e.to_string())?;
         tar.append_dir_all("files", &paths.files_dir)
             .map_err(|e| e.to_string())?;
+        // FIX: вернуть enc из tar до finish(), иначе enc уже перемещён (E0382).
+        let enc = tar.into_inner().map_err(|e| e.to_string())?;
         enc.finish().map_err(|e| e.to_string())?;
         let _ = fs::remove_file(&tmp_db);
         Some(dest)

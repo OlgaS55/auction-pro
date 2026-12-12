@@ -10,7 +10,7 @@ const LINK_SERVICE_TYPES: &[&str] =
     &["nspd", "avito", "cian", "rosreestr", "etp", "maps", "other"];
 
 fn fields_map(fields: Value) -> CmdResult<Map<String, Value>> {
-    fields.as_object().cloned().ok_or("Ожидается объект с полями")
+    fields.as_object().cloned().ok_or_else(|| "Ожидается объект с полями".to_string())
 }
 
 fn get_link_row(conn: &rusqlite::Connection, lot_id: i64, position: i64) -> CmdResult<Option<Value>> {

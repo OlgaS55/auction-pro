@@ -3,8 +3,8 @@ use std::path::Path;
 
 use rusqlite::Connection;
 
-const MIGRATION_001: &str = include_str!("../../migrations/001_init.sql");
-const MIGRATION_002: &str = include_str!("../../migrations/002_desktop.sql");
+const MIGRATION_001: &str = include_str!("../migrations/001_init.sql");
+const MIGRATION_002: &str = include_str!("../migrations/002_desktop.sql");
 
 pub fn open_and_migrate(db_path: &Path) -> Result<Connection, String> {
     let conn = Connection::open(db_path).map_err(|e| format!("не удалось открыть БД: {e}"))?;
@@ -54,7 +54,7 @@ pub fn open_and_migrate(db_path: &Path) -> Result<Connection, String> {
 /// Проверка целостности БД (для проверки резервных копий).
 pub fn quick_check(path: &Path) -> Result<String, String> {
     let conn = Connection::open(path).map_err(|e| e.to_string())?;
-    conn.quick_check()
-        .map(|rows| rows.first().cloned().unwrap_or_else(|| "ok".into()))
+    conn.quick_check()conn.query_row("PRAGMA quick_check", [], |row| row.get::<_, String>(0))
+        .map(|s| s == "ok")
         .map_err(|e| e.to_string())
 }

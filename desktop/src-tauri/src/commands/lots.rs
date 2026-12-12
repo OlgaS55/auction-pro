@@ -34,7 +34,7 @@ const AUCTION_STATUSES: &[&str] = &["planned", "active", "finished", "cancelled"
 const ARCHIVE_REASONS: &[&str] = &["sold", "not_interesting", "cancelled", "finished"];
 
 fn fields_map(fields: Value) -> CmdResult<Map<String, Value>> {
-    fields.as_object().cloned().ok_or("Ожидается объект с полями")
+    fields.as_object().cloned().ok_or_else(|| "Ожидается объект с полями".to_string())
 }
 
 /// Полная карточка лота (та же структура ответа, что и в серверной версии).

@@ -9,7 +9,7 @@ const KINDS: &[&str] = &["auction_start", "deadline", "auction_date", "deposit",
 const ALLOWED: &[&str] = &["title", "due_at", "kind", "lot_id", "is_done"];
 
 fn fields_map(fields: Value) -> CmdResult<Map<String, Value>> {
-    fields.as_object().cloned().ok_or("Ожидается объект с полями")
+    fields.as_object().cloned().ok_or_else(|| "Ожидается объект с полями".to_string())
 }
 
 #[tauri::command]
