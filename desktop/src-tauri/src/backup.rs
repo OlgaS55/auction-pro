@@ -25,7 +25,7 @@ pub fn snapshot_db(db_path: &Path, dest: &Path) -> Result<(), String> {
         // FIX: вместо заглушки /* ... */ — реальные аргументы run_to_completion:
         //   pages_per_step = 5, пауза 250 мс, без progress-callback.
         backup
-            .run_to_completion(5, Some(std::time::Duration::from_millis(250)), None)
+            .run_to_completion(5, std::time::Duration::from_millis(250), None)
             .map_err(|e| e.to_string())?;
     } // ← backup уничтожается здесь, заимствование снимается
     dst.close().map_err(|(_, e)| e.to_string())?;

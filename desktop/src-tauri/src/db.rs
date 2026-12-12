@@ -54,7 +54,6 @@ pub fn open_and_migrate(db_path: &Path) -> Result<Connection, String> {
 /// Проверка целостности БД (для проверки резервных копий).
 pub fn quick_check(path: &Path) -> Result<String, String> {
     let conn = Connection::open(path).map_err(|e| e.to_string())?;
-    conn.quick_check()conn.query_row("PRAGMA quick_check", [], |row| row.get::<_, String>(0))
-        .map(|s| s == "ok")
+    conn.query_row("PRAGMA quick_check", [], |row| row.get::<_, String>(0))
         .map_err(|e| e.to_string())
 }
