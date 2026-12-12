@@ -19,6 +19,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
 
       - name: Установка Rust (stable, msvc)
         uses: dtolnay/rust-toolchain@stable
@@ -38,8 +40,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           projectPath: desktop
-          tagName: ${{ github.ref_name }}
-          releaseName: "Аукцион PRO ${{ github.ref_name }}"
+          tagName: v__VERSION__
+          releaseName: "Аукцион PRO v__VERSION__"
           releaseBody: "Локальное приложение (Tauri + React + SQLite). Установщик: .msi или .exe (NSIS)."
           releaseDraft: false
           prerelease: false
