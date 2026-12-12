@@ -1,0 +1,14 @@
+# Node / Vite
+node_modules/
+dist/
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Локальные данные (никогда не в git)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.tar.gz

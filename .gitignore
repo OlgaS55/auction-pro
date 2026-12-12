@@ -1,0 +1,22 @@
+# Node / Vite
+node_modules/
+dist/
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Python
+__pycache__/
+*.pyc
+
+# Локальные данные (никогда не в git)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.tar.gz
+
+# ОС / редакторы
+Thumbs.db
+.DS_Store

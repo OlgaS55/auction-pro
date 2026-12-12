@@ -1,0 +1,7 @@
+{
+  "$schema": "gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Разрешения окна приложения: ядро и диалог выбора файлов",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default"]
+}
